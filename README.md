@@ -1,175 +1,182 @@
-# Xeno CRM - Mini CRM Platform
+# Xeno-CRM
 
-A full-stack CRM application built with Node.js, Next.js, MySQL, and Docker.
+Xeno-CRM is a full-stack customer relationship management application for managing customer records, orders, customer segments, and marketing campaigns. It combines a Next.js interface with a Node.js/Express API and a MySQL database, with supporting services for caching and background processing.
+
+**Live frontend:** https://xeno-crm-v5.vercel.app
 
 ## Features
 
-- ✅ **Customer Management** - Full CRUD operations for customers
-- ✅ **Order Management** - Complete order tracking and management
-- ✅ **Real-time Dashboard** - Live statistics and analytics
-- ✅ **Authentication** - Google OAuth 2.0 and test login
-- ✅ **Responsive UI** - Modern, mobile-friendly interface
-- ✅ **Search & Filter** - Advanced search capabilities
-- ✅ **Docker Support** - Easy deployment with Docker Compose
+- **Customer management:** Create, view, update, search, and manage customer records.
+- **Order management:** Track customer orders and their status, with order statistics.
+- **Customer segmentation:** Define reusable customer segments using flexible rules.
+- **Campaign management:** Create and manage campaigns associated with customer segments, including scheduling and campaign status.
+- **Data ingestion:** API routes and processing services for ingesting customer and order data.
+- **Authentication:** Google OAuth 2.0 integration and JWT-based API authentication.
+- **AI-assisted workflows:** AI-related endpoints and services for CRM assistance and content generation.
+- **Dashboard:** View CRM activity and summary information through the web interface.
+- **Container support:** Docker-based backend setup and deployment documentation.
 
-## Tech Stack
+## Technology stack
 
-### Backend
-- **Node.js** with TypeScript
-- **Express.js** for API framework
-- **Prisma** ORM for database management
-- **MySQL** database
-- **Redis** for caching and message queues
-- **JWT** for authentication
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 14, React 18, TypeScript |
+| UI | Tailwind CSS, Headless UI, Heroicons, Recharts, Framer Motion |
+| Backend | Node.js, Express, TypeScript |
+| Database | MySQL |
+| ORM | Prisma |
+| Authentication | Google OAuth 2.0, Passport, JWT |
+| Supporting services | Redis; worker/queue integrations in the backend |
+| AI integrations | OpenAI and Google AI-related packages/services |
+| Deployment | Docker, Vercel, Railway |
 
-### Frontend
-- **Next.js** with React
-- **TypeScript** for type safety
-- **Tailwind CSS** for styling
-- **React Query** for data fetching
-- **React Hot Toast** for notifications
+## Application structure
 
-### Infrastructure
-- **Docker** for containerization
-- **Docker Compose** for orchestration
-- **Nginx** for reverse proxy
+```text
+Xeno-CRM/
+├── frontend/
+│   ├── components/       # Shared UI, layout, authentication and chatbot components
+│   ├── hooks/            # Frontend hooks
+│   ├── lib/              # API client and authentication helpers
+│   └── pages/            # Dashboard, login, customers, orders, campaigns, segments
+├── backend/
+│   ├── prisma/           # Prisma schema, migrations and seed data
+│   └── src/
+│       ├── api/          # Express route controllers and routes
+│       ├── config/       # Application, database and Redis configuration
+│       ├── services/     # Business logic
+│       ├── utils/        # Shared utilities
+│       └── workers/      # Background processing workers
+├── api/                  # Deployment/serverless API entry point
+├── docker-compose.yml
+└── README.md
+```
 
-## Quick Start
+## Run locally
+
+The repository includes Docker and deployment configuration. The exact services and environment variables depend on the selected local/deployment setup.
 
 ### Prerequisites
-- Docker and Docker Compose
-- Git
 
-### 1. Clone the Repository
+- Node.js 18 or later
+- npm
+- MySQL
+- Redis (for features that use the Redis-backed services)
+- Docker and Docker Compose (optional)
+- Google OAuth credentials and AI provider credentials if you want to enable those integrations
+
+### 1. Clone the repository
+
 ```bash
 git clone https://github.com/AdityaKumar2853/Xeno-CRM.git
 cd Xeno-CRM
 ```
 
-### 2. Environment Setup
-Create a `.env` file in the root directory with the following variables:
+### 2. Configure environment variables
+
+Create the environment files required by the backend and frontend. The backend uses a MySQL connection string through Prisma.
+
+Example backend configuration:
 
 ```env
-# Database Configuration
-DATABASE_URL=mysql://mini_crm:mini_crm_password@localhost:3307/mini_crm
+DATABASE_URL=mysql://<user>:<password>@localhost:3306/<database>
 REDIS_URL=redis://localhost:6379
-
-# JWT Configuration
-JWT_SECRET=your-jwt-secret-here
-
-# Google OAuth Configuration
-GOOGLE_CLIENT_ID=your-google-client-id-here
-GOOGLE_CLIENT_SECRET=your-google-client-secret-here
-
-# OpenAI Configuration
-OPENAI_API_KEY=your-openai-api-key-here
-
-# API Configuration
+JWT_SECRET=<replace-with-a-long-random-secret>
+GOOGLE_CLIENT_ID=<google-oauth-client-id>
+GOOGLE_CLIENT_SECRET=<google-oauth-client-secret>
+OPENAI_API_KEY=<your-api-key>
 API_PORT=3001
 FRONTEND_URL=http://localhost:3000
-VENDOR_API_URL=http://localhost:3002
+```
 
-# Frontend Environment Variables
+Example frontend configuration:
+
+```env
 NEXT_PUBLIC_API_URL=http://localhost:3001
-NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-google-client-id-here
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=<google-oauth-client-id>
 ```
 
-### 3. Start the Application
-```bash
-docker-compose up -d
-```
+Use the variable names and values required by the configuration files for your chosen environment. Never commit real credentials or secrets.
 
-### 4. Access the Application
-- **Frontend**: http://localhost:3000
-- **Backend API**: http://localhost:3001
-- **Database**: localhost:3307
+### 3. Install backend dependencies
 
-## Usage
-
-### Login
-1. Open http://localhost:3000
-2. Click "Test Login (Bypass Google OAuth)" for development
-3. Or configure Google OAuth for production use
-
-### Customer Management
-- **Add Customer**: Click "Add Customer" button
-- **Edit Customer**: Click "Edit" button on any customer row
-- **Delete Customer**: Click "Delete" button with confirmation
-- **Search**: Use the search box to filter customers
-
-### Order Management
-- **Add Order**: Click "Add Order" button
-- **Edit Order**: Click "Edit" button on any order row
-- **Delete Order**: Click "Delete" button with confirmation
-- **Search**: Use the search box to filter orders
-
-## API Endpoints
-
-### Authentication
-- `POST /api/auth/google` - Google OAuth login
-- `POST /api/auth/refresh` - Refresh token
-- `POST /api/auth/logout` - Logout
-- `GET /api/auth/profile` - Get user profile
-
-### Customers
-- `GET /api/customers` - Get all customers
-- `POST /api/customers` - Create customer
-- `GET /api/customers/:id` - Get customer by ID
-- `PUT /api/customers/:id` - Update customer
-- `DELETE /api/customers/:id` - Delete customer
-- `GET /api/customers/stats` - Get customer statistics
-
-### Orders
-- `GET /api/orders` - Get all orders
-- `POST /api/orders` - Create order
-- `GET /api/orders/:id` - Get order by ID
-- `PUT /api/orders/:id` - Update order
-- `DELETE /api/orders/:id` - Delete order
-- `GET /api/orders/stats` - Get order statistics
-
-## Development
-
-### Backend Development
 ```bash
 cd backend
 npm install
+npx prisma generate
+```
+
+Configure the database, then apply the Prisma schema/migrations using the workflow appropriate for your database:
+
+```bash
+npx prisma migrate dev
+```
+
+Start the backend development server:
+
+```bash
 npm run dev
 ```
 
-### Frontend Development
+### 4. Install and run the frontend
+
+In a separate terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-### Database Management
-```bash
-# Run migrations
-npx prisma migrate dev
+The Next.js development server normally runs at [http://localhost:3000](http://localhost:3000). Confirm the API URL and CORS settings match your local backend address.
 
-# Seed database
-npx prisma db seed
+### 5. Docker setup
+
+A Docker Compose configuration and backend Dockerfile are included. Review the Compose file and environment configuration, then start the configured services:
+
+```bash
+docker compose up --build
 ```
 
-## Production Deployment
+For deployment-specific guidance, see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
 
-1. Set up your production environment variables
-2. Configure your domain and SSL certificates
-3. Update the CORS and frontend URLs
-4. Run `docker-compose up -d`
+## Main backend modules
 
-## Contributing
+The Express API is organised by domain:
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+- `auth` — authentication and user profile operations
+- `customers` — customer records and customer statistics
+- `orders` — order management and order statistics
+- `segments` — customer segmentation
+- `campaigns` — campaign lifecycle and management
+- `ingest` — customer/order data ingestion
+- `delivery` — campaign message delivery workflow
+- `chat` and `ai` — AI/chat-related functionality
+
+The Prisma schema models users, customers, orders, segments, campaigns, communication logs, message queue records, and AI integration records.
+
+## Deployment
+
+The project includes deployment guidance for a split frontend/backend setup:
+
+- Frontend: Vercel
+- Backend: Railway / Docker
+- Database: MySQL
+- Cache and queue support: Redis and the configured backend workers
+
+See the deployment notes in the repository before deploying. Production deployments should use managed secrets, strong database credentials, HTTPS, restricted CORS origins, and appropriately secured OAuth callback URLs.
+
+## Additional documentation
+
+- [Deployment guide](DEPLOYMENT_GUIDE.md)
+- [Chatbot integration notes](CHATBOT_INTEGRATION.md)
+- [Google OAuth setup](GOOGLE_OAUTH_SETUP.md)
+- [OAuth troubleshooting](OAUTH_TROUBLESHOOTING.md)
+
+## Security
+
+Do not commit `.env` files, OAuth client secrets, JWT secrets, database passwords, or AI API keys. Configure these through environment variables or your hosting provider's secret manager. Review authentication, access control, rate limiting, and production database settings before using the application with real customer information.
 
 ## License
 
-This project is licensed under the MIT License.
-
-## Support
-
-For support, please open an issue on GitHub or contact the development team.
+The repository currently contains a license statement in its earlier documentation; verify the repository's intended license and include the corresponding LICENSE file before redistributing the project.
